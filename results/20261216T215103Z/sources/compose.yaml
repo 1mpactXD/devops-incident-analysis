@@ -1,0 +1,20 @@
+name: incident-course-307
+x-api: &api
+  healthcheck:
+    test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8080/health', timeout=0.5)"]
+    interval: 1s
+    timeout: 1s
+    retries: 5
+services:
+  v1:
+    <<: *api
+    build: {context: ./app, args: {VERSION: v1}}
+    ports: ["127.0.0.1:18081:8080"]
+  v2:
+    <<: *api
+    build: {context: ./app, args: {VERSION: v2}}
+    ports: ["127.0.0.1:18082:8080"]
+  v3:
+    <<: *api
+    build: {context: ./app, args: {VERSION: v3}}
+    ports: ["127.0.0.1:18083:8080"]

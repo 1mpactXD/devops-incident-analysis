@@ -1,0 +1,8 @@
+/archive/
+*.zip
+__pycache__/
+*.py[cod]
+.docker-config/
+.env
+.venv/
+/report/

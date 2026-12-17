@@ -1,0 +1,2 @@
+v3 exit=1
+FAIL: expected HTTP 404, got 500; body={"error": "internal_server_error"}

@@ -1,0 +1,2 @@
+v2 exit=0
+PASS: missing order returns HTTP 404 and order_not_found
